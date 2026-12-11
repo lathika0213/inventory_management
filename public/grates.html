@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade Calculator | CampusDesk</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  min-height: 100vh;
+  padding: 35px 18px;
+  color: white;
+  background:
+    radial-gradient(circle at 10% 10%, #ff36b8 0, transparent 28%),
+    radial-gradient(circle at 90% 15%, #00c8ff 0, transparent 30%),
+    radial-gradient(circle at 50% 100%, #8b35ff 0, transparent 35%),
+    linear-gradient(135deg, #10052e, #190b50, #071d48);
+  background-attachment: fixed;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* HEADER */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  font-size: 27px;
+  font-weight: 800;
+  color: white;
+  background: linear-gradient(135deg, #ff36b8, #8338ec, #258cff);
+  box-shadow: 0 0 25px #a33cff80;
+}
+
+.topbar h1 {
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.topbar p {
+  color: #c8baff;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.back-button {
+  text-decoration: none;
+  color: white;
+  padding: 13px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 13px;
+  background: linear-gradient(135deg, #ff36a9, #8238ec);
+  box-shadow: 0 5px 20px #a33cff66;
+  transition: .3s;
+}
+
+.back-button:hover {
+  transform: translateY(-3px);
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 35px;
+  border-radius: 22px;
+  margin-bottom: 25px;
+  background: linear-gradient(120deg, #f72585, #9333ea, #2563eb);
+  box-shadow: 0 15px 40px #9229ff55;
+}
+
+.hero h2 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: #f5eaff;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 550px;
+}
+
+.hero::after {
+  content: "✦";
+  position: absolute;
+  right: 35px;
+  top: -55px;
+  font-size: 190px;
+  opacity: .18;
+}
+
+/* GLASS CARDS */
+
+.card {
+  padding: 28px;
+  border-radius: 21px;
+  margin-bottom: 24px;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.23);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 15px 40px rgba(0,0,0,.25);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 23px;
+}
+
+.section-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  background: linear-gradient(135deg, #ff36b8, #7938ed);
+  box-shadow: 0 5px 20px #b33cff66;
+}
+
+.section-heading h2 {
+  font-size: 19px;
+  color: white;
+}
+
+.section-heading p {
+  color: #d1c6ff;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* INPUTS */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+label {
+  color: #f1eaff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(255,255,255,.3);
+  background: rgba(255,255,255,.12);
+  color: white;
+  font-size: 14px;
+  outline: none;
+  transition: .25s;
+}
+
+input::placeholder {
+  color: #c6b9e9;
+}
+
+input:focus {
+  border-color: #ff72d2;
+  box-shadow: 0 0 0 4px #ff36b833;
+  background: rgba(255,255,255,.18);
+}
+
+/* SUBJECTS */
+
+.subjects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
+}
+
+.subject-card {
+  padding: 18px;
+  border-radius: 15px;
+  border: 1px solid rgba(255,255,255,.25);
+  box-shadow: 0 8px 20px rgba(0,0,0,.18);
+  transition: .3s;
+}
+
+.subject-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(0,0,0,.25);
+}
+
+.subject-card label {
+  display: block;
+  color: white;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.subject-card input {
+  background: rgba(255,255,255,.94);
+  color: #211344;
+  border: none;
+}
+
+.subject-card input::placeholder {
+  color: #77708b;
+}
+
+.subject-tag {
+  color: white;
+  font-size: 11px;
+  margin-top: 9px;
+  opacity: .9;
+}
+
+.subject-purple {
+  background: linear-gradient(135deg, #7434db, #ad42ff);
+}
+
+.subject-blue {
+  background: linear-gradient(135deg, #0878d1, #26c6f5);
+}
+
+.subject-pink {
+  background: linear-gradient(135deg, #d62991, #ff6a9f);
+}
+
+.subject-green {
+  background: linear-gradient(135deg, #087f70, #20c997);
+}
+
+.subject-orange {
+  background: linear-gradient(135deg, #d45b17, #ffb52e);
+}
+
+/* BUTTONS */
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 25px;
+}
+
+button {
+  border: none;
+  padding: 14px 23px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.calculate {
+  color: white;
+  background: linear-gradient(135deg, #ff36a9, #a52aff, #397dff);
+  box-shadow: 0 7px 22px #a52aff66;
+}
+
+.calculate:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px #a52aff99;
+}
+
+.reset {
+  background: #f2eaff;
+  color: #5422a0;
+}
+
+.reset:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+/* RESULTS */
+
+.result {
+  display: none;
+  border-top: 5px solid #ff4fc3;
+}
+
+.student-info {
+  line-height: 2;
+  color: #f2eaff;
+  font-size: 14px;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+  margin: 24px 0;
+}
+
+.result-box {
+  padding: 22px 10px;
+  text-align: center;
+  border-radius: 15px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.15);
+}
+
+.result-box strong {
+  display: block;
+  font-size: 27px;
+  margin-bottom: 9px;
+}
+
+.result-box span {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.box-total {
+  background: linear-gradient(135deg, #e0b4ff, #a78bfa);
+  color: #45117c;
+}
+
+.box-percentage {
+  background: linear-gradient(135deg, #a5e8ff, #38bdf8);
+  color: #064d80;
+}
+
+.box-grade {
+  background: linear-gradient(135deg, #ffc0e4, #f472b6);
+  color: #8b1452;
+}
+
+.box-status {
+  background: linear-gradient(135deg, #b5ffd2, #4ade80);
+  color: #075b35;
+}
+
+.status {
+  padding: 17px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.pass {
+  background: #bbf7d0;
+  color: #166534;
+}
+
+.fail {
+  background: #fecaca;
+  color: #991b1b;
+}
+
+/* TABLE */
+
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.result-table th {
+  background: linear-gradient(135deg, #e879f9, #a78bfa);
+  color: #2e1065;
+  font-size: 12px;
+}
+
+.result-table th,
+.result-table td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,.18);
+  font-size: 13px;
+}
+
+.result-table td {
+  color: white;
+}
+
+.result-table tbody tr:hover {
+  background: rgba(255,255,255,.1);
+}
+
+/* GRADING SYSTEM */
+
+.grade-rules {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+
+.grade-item {
+  text-align: center;
+  padding: 17px 10px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #7434db, #4134a8);
+  border: 1px solid rgba(255,255,255,.2);
+}
+
+.grade-item strong {
+  display: block;
+  color: #ffe27a;
+  font-size: 21px;
+  margin-bottom: 7px;
+}
+
+.grade-item span {
+  color: white;
+  font-size: 12px;
+}
+
+.rules-note {
+  color: #d6caff;
+  font-size: 12px;
+  margin-top: 18px;
+}
+
+/* PRINT */
+
+.print {
+  background: linear-gradient(135deg, #00c9a7, #16a34a);
+  color: white;
+  box-shadow: 0 7px 18px #10b98155;
+}
+
+.print:hover {
+  transform: translateY(-3px);
+}
+
+.footer {
+  text-align: center;
+  color: #d6caff;
+  font-size: 12px;
+  padding: 15px;
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+  .form-grid,
+  .subjects {
+    grid-template-columns: 1fr;
+  }
+
+  .result-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grade-rules {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card {
+    padding: 19px;
+  }
+
+  .hero {
+    padding: 25px;
+  }
+
+  .hero h2 {
+    font-size: 22px;
+  }
+
+  .topbar h1 {
+    font-size: 22px;
+  }
+}
+
+/* PRINT VERSION */
+
+@media print {
+  body {
+    background: white;
+    color: black;
+    padding: 0;
+  }
+
+  .topbar,
+  .hero,
+  .input-card,
+  .rules-card,
+  .button-row {
+    display: none !important;
+  }
+
+  .card {
+    background: white;
+    color: black;
+    box-shadow: none;
+    border: none;
+  }
+
+  .result {
+    display: block !important;
+  }
+
+  .section-heading h2,
+  .student-info,
+  .result-table td {
+    color: black;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">C</div>
+      <div>
+        <h1>CampusDesk</h1>
+        <p>Student Academic Management</p>
+      </div>
+    </div>
+
+    <a href="/" class="back-button">← Dashboard</a>
+  </header>
+
+  <section class="hero">
+    <h2>Student Grade Calculator 🎓</h2>
+    <p>Calculate academic performance, track subject marks and generate a beautiful student mark sheet in seconds.</p>
+  </section>
+
+  <section class="card input-card">
+
+    <div class="section-heading">
+      <div class="section-icon">👨‍🎓</div>
+      <div>
+        <h2>Student Information</h2>
+        <p>Enter student details below</p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="studentName">Student Name</label>
+        <input id="studentName" type="text" placeholder="Enter student name">
+      </div>
+
+      <div class="field">
+        <label for="registerNumber">Register Number</label>
+        <input id="registerNumber" type="text" placeholder="Enter register number">
+      </div>
+    </div>
+
+    <div class="section-heading" style="margin-top:35px;">
+      <div class="section-icon">📚</div>
+      <div>
+        <h2>Subject Marks</h2>
+        <p>Enter marks out of 100 for each subject</p>
+      </div>
+    </div>
+
+    <div class="subjects">
+
+      <div class="subject-card subject-purple">
+        <label for="maths">📐 Mathematics</label>
+        <input type="number" id="maths" min="0" max="100" placeholder="0 - 100">
+        <div class="subject-tag">Maximum marks: 100</div>
+      </div>
+
+      <div class="subject-card subject-blue">
+        <label for="science">🔬 Science</label>
+        <input type="number" id="science" min="0" max="100" placeholder="0 - 100">
+        <div class="subject-tag">Maximum marks: 100</div>
+      </div>
+
+      <div class="subject-card subject-pink">
+        <label for="english">📖 English</label>
+        <input type="number" id="english" min="0" max="100" placeholder="0 - 100">
+        <div class="subject-tag">Maximum marks: 100</div>
+      </div>
+
+      <div class="subject-card subject-green">
+        <label for="computer">💻 Computer Science</label>
+        <input type="number" id="computer" min="0" max="100" placeholder="0 - 100">
+        <div class="subject-tag">Maximum marks: 100</div>
+      </div>
+
+      <div class="subject-card subject-orange">
+        <label for="social">🌍 Social Science</label>
+        <input type="number" id="social" min="0" max="100" placeholder="0 - 100">
+        <div class="subject-tag">Maximum marks: 100</div>
+      </div>
+
+    </div>
+
+    <div class="button-row">
+      <button class="calculate" onclick="calculateGrade()">✨ Calculate Grade</button>
+      <button class="reset" onclick="resetCalculator()">Clear All</button>
+    </div>
+
+  </section>
+
+  <section class="card result" id="result">
+
+    <div class="section-heading">
+      <div class="section-icon">🏆</div>
+      <div>
+        <h2>Student Mark Sheet</h2>
+        <p>Academic performance summary</p>
+      </div>
+    </div>
+
+    <div class="student-info">
+      <p><strong>Student:</strong> <span id="resultName"></span></p>
+      <p><strong>Register Number:</strong> <span id="resultRegister"></span></p>
+    </div>
+
+    <div class="result-grid">
+
+      <div class="result-box box-total">
+        <strong id="total">0</strong>
+        <span>Total / 500</span>
+      </div>
+
+      <div class="result-box box-percentage">
+        <strong id="percentage">0%</strong>
+        <span>Percentage</span>
+      </div>
+
+      <div class="result-box box-grade">
+        <strong id="grade">-</strong>
+        <span>Overall Grade</span>
+      </div>
+
+      <div class="result-box box-status">
+        <strong id="resultStatus">-</strong>
+        <span>Final Result</span>
+      </div>
+
+    </div>
+
+    <div class="status" id="statusBox"></div>
+
+    <h2 style="margin-bottom:15px;">Subject-wise Performance</h2>
+
+    <table class="result-table">
+      <thead>
+        <tr>
+          <th>Subject</th>
+          <th>Marks</th>
+          <th>Grade</th>
+        </tr>
+      </thead>
+      <tbody id="subjectResults"></tbody>
+    </table>
+
+    <div class="button-row">
+      <button class="print" onclick="window.print()">🖨 Print Mark Sheet</button>
+    </div>
+
+  </section>
+
+  <section class="card rules-card">
+
+    <div class="section-heading">
+      <div class="section-icon">📊</div>
+      <div>
+        <h2>Grading System</h2>
+        <p>Grade calculation criteria</p>
+      </div>
+    </div>
+
+    <div class="grade-rules">
+      <div class="grade-item"><strong>A+</strong><span>90 - 100%</span></div>
+      <div class="grade-item"><strong>A</strong><span>80 - 89%</span></div>
+      <div class="grade-item"><strong>B</strong><span>70 - 79%</span></div>
+      <div class="grade-item"><strong>C</strong><span>60 - 69%</span></div>
+      <div class="grade-item"><strong>D</strong><span>50 - 59%</span></div>
+      <div class="grade-item"><strong>F</strong><span>Below 50%</span></div>
+    </div>
+
+    <p class="rules-note">Pass mark: 40 in every subject.</p>
+
+  </section>
+
+  <footer class="footer">
+    © 2026 CampusDesk | Student Academic Management System
+  </footer>
+
+</main>
+
+<script>
+const subjects = [
+  { name: 'Mathematics', id: 'maths' },
+  { name: 'Science', id: 'science' },
+  { name: 'English', id: 'english' },
+  { name: 'Computer Science', id: 'computer' },
+  { name: 'Social Science', id: 'social' }
+];
+
+function getGrade(mark) {
+  if (mark >= 90) return 'A+';
+  if (mark >= 80) return 'A';
+  if (mark >= 70) return 'B';
+  if (mark >= 60) return 'C';
+  if (mark >= 50) return 'D';
+  return 'F';
+}
+
+function calculateGrade() {
+  const name = document.getElementById('studentName').value.trim();
+  const register = document.getElementById('registerNumber').value.trim();
+
+  if (!name || !register) {
+    alert('Please enter student name and register number.');
+    return;
+  }
+
+  const marks = [];
+
+  for (const subject of subjects) {
+    const input = document.getElementById(subject.id);
+    const value = input.value.trim();
+
+    if (value === '') {
+      alert('Please enter marks for ' + subject.name);
+      input.focus();
+      return;
+    }
+
+    const mark = Number(value);
+
+    if (!Number.isFinite(mark) || mark < 0 || mark > 100) {
+      alert(subject.name + ' marks must be between 0 and 100.');
+      input.focus();
+      return;
+    }
+
+    marks.push({
+      name: subject.name,
+      mark: mark,
+      grade: getGrade(mark)
+    });
+  }
+
+  const total = marks.reduce((sum, subject) => sum + subject.mark, 0);
+  const percentage = total / subjects.length;
+  const passed = marks.every(subject => subject.mark >= 40);
+  const overallGrade = passed ? getGrade(percentage) : 'F';
+
+  document.getElementById('resultName').textContent = name;
+  document.getElementById('resultRegister').textContent = register;
+  document.getElementById('total').textContent = total;
+  document.getElementById('percentage').textContent = percentage.toFixed(2) + '%';
+  document.getElementById('grade').textContent = overallGrade;
+  document.getElementById('resultStatus').textContent = passed ? 'PASS' : 'FAIL';
+
+  const statusBox = document.getElementById('statusBox');
+
+  statusBox.textContent = passed
+    ? '🎉 Congratulations! Student has passed all subjects.'
+    : '⚠ Student has failed because at least one subject is below 40 marks.';
+
+  statusBox.className = passed ? 'status pass' : 'status fail';
+
+  const tableBody = document.getElementById('subjectResults');
+  tableBody.replaceChildren();
+
+  marks.forEach(subject => {
+    const row = document.createElement('tr');
+
+    [
+      subject.name,
+      subject.mark,
+      subject.mark >= 40 ? subject.grade : 'F'
+    ].forEach(value => {
+      const cell = document.createElement('td');
+      cell.textContent = value;
+      row.appendChild(cell);
+    });
+
+    tableBody.appendChild(row);
+  });
+
+  document.getElementById('result').style.display = 'block';
+
+  document.getElementById('result').scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+}
+
+function resetCalculator() {
+  document.querySelectorAll('.input-card input').forEach(input => {
+    input.value = '';
+  });
+
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('studentName').focus();
+}
+</script>
+
+</body>
+</html>

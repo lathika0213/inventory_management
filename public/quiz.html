@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Take the CampusCare Brain Challenge Quiz.">
+  <title>Brain Challenge Quiz | CampusCare</title>
+  <link rel="stylesheet" href="/css/quiz.css">
+  <script src="/js/quiz.js" defer></script>
+</head>
+<body>
+  <main class="quiz-app">
+    <header class="quiz-header">
+      <a class="brand" href="/" aria-label="CampusCare dashboard"><span class="brand-mark">C</span><span>Campus<span class="brand-accent">Care</span></span></a>
+      <a class="back-link" href="/">← <span>Back to dashboard</span></a>
+    </header>
+
+    <section id="start-screen" class="screen start-screen" aria-labelledby="page-title">
+      <div class="hero-copy"><span class="eyebrow">THINK • LEARN • GROW</span><h1 id="page-title">Brain Challenge<br><span>Quiz</span></h1><p>Ready to put your knowledge to the test? Choose your challenge and see how far you can go.</p><div class="hero-facts"><span>✦ 10 questions</span><span>◷ 15 seconds each</span><span>◎ 3 categories</span></div></div>
+      <form id="setup-form" class="setup-card">
+        <div class="card-heading"><span class="card-icon" aria-hidden="true">✦</span><div><h2>Set up your quiz</h2><p>Your next challenge starts here.</p></div></div>
+        <label class="field-label" for="player-name">Player name</label><input id="player-name" name="playerName" type="text" maxlength="32" placeholder="Enter your name" autocomplete="given-name" required>
+        <label class="field-label" for="category">Choose a category</label><select id="category" name="category"><option>General Knowledge</option><option>Science</option><option>Technology</option></select>
+        <fieldset class="difficulty-field"><legend class="field-label">Choose difficulty</legend><div class="difficulty-options"><label class="difficulty-option"><input type="radio" name="difficulty" value="Easy" checked><span>Easy</span></label><label class="difficulty-option"><input type="radio" name="difficulty" value="Medium"><span>Medium</span></label><label class="difficulty-option"><input type="radio" name="difficulty" value="Hard"><span>Hard</span></label></div></fieldset>
+        <button class="button button-primary" type="submit">Start Quiz <span aria-hidden="true">→</span></button>
+        <p class="setup-note">Take your time, trust your instincts, and have fun!</p>
+      </form>
+    </section>
+
+    <section id="quiz-screen" class="screen quiz-screen" aria-labelledby="question-title" hidden>
+      <div class="quiz-topline"><div><span class="eyebrow" id="quiz-category">GENERAL KNOWLEDGE</span><h1>Brain Challenge</h1></div><div class="player-chip"><span class="player-avatar" id="player-initial">P</span><span id="player-label">Player</span></div></div>
+      <article class="question-card">
+        <div class="question-meta"><span class="question-count" id="question-count">Question 1 of 10</span><span class="difficulty-pill" id="difficulty-pill">Easy</span></div>
+        <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1"><span id="progress-fill"></span></div>
+        <div class="timer-row"><span>Time left</span><span class="timer-value" id="timer-value" aria-live="off">15s</span></div>
+        <h2 id="question-title" tabindex="-1"></h2>
+        <div id="options-list" class="options-list" role="group" aria-labelledby="question-title"></div>
+        <div class="question-actions"><button id="previous-button" class="button button-secondary" type="button">← Previous</button><p id="answer-hint" class="answer-hint" aria-live="polite">Select one answer to continue.</p><button id="next-button" class="button button-primary" type="button">Next <span aria-hidden="true">→</span></button></div>
+      </article>
+    </section>
+
+    <section id="results-screen" class="screen results-screen" aria-labelledby="results-title" hidden>
+      <article class="results-card"><div class="trophy" aria-hidden="true">🏆</div><span class="eyebrow">CHALLENGE COMPLETE</span><h1 id="results-title">Quiz Results</h1><p class="results-intro" id="results-intro"></p><div class="score-block"><strong id="score-value">0/10</strong><span id="percentage-value">0%</span></div><div class="result-stats"><div><strong id="correct-count">0</strong><span>Correct answers</span></div><div><strong id="wrong-count">0</strong><span>Wrong answers</span></div></div><p id="performance-message" class="performance-message"></p><button id="restart-button" class="button button-primary" type="button">↻ Restart Quiz</button></article>
+      <article class="review-card"><div class="review-heading"><div><span class="eyebrow">LEARN FROM EACH ROUND</span><h2>Answer Review</h2></div><span id="review-summary" class="review-summary"></span></div><div id="review-list" class="review-list"></div></article>
+    </section>
+    <footer class="quiz-footer"><span>CampusCare</span><span>Every question is a chance to learn.</span></footer>
+  </main>
+</body>
+</html>
